@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Customize Theme</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .preview {
+            border: 2px solid black;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Customize Page</h1>
+
+    <label>Font Style:</label>
+    <select id="fontSelect">
+        <option value="classic">Classic</option>
+        <option value="modern">Modern</option>
+        <option value="friendly">Friendly</option>
+    </select>
+
+    <br><br>
+
+    <label>Spacing:</label>
+    <select id="spacingSelect">
+        <option value="compact">Compact</option>
+        <option value="comfy">Comfy</option>
+        <option value="airy">Airy</option>
+    </select>
+
+    <div class="preview" id="preview">
+
+        <h2>Live Preview</h2>
+
+        <p>
+            This preview updates when you select new
+            font and spacing options.
+        </p>
+
+    </div>
+
+    <script>
+
+        const fontSelect =
+        document.getElementById("fontSelect");
+
+        const spacingSelect =
+        document.getElementById("spacingSelect");
+
+        const preview =
+        document.getElementById("preview");
+
+        function updatePreview() {
+
+        if (fontSelect.value === "classic") {
+        preview.style.fontFamily =
+        "Times New Roman";
+        }
+
+        if (fontSelect.value === "modern") {
+        preview.style.fontFamily =
+        "Arial";
+        }
+
+        if (fontSelect.value === "friendly") {
+        preview.style.fontFamily =
+        "Comic Sans MS";
+        }
+
+        if (spacingSelect.value === "compact") {
+        preview.style.lineHeight = "1.1";
+        }
+
+        if (spacingSelect.value === "comfy") {
+        preview.style.lineHeight = "1.8";
+        }
+
+        if (spacingSelect.value === "airy") {
+        preview.style.lineHeight = "2.5";
+        }
+        }
+
+        fontSelect.addEventListener(
+        "change",
+        updatePreview
+        );
+
+        spacingSelect.addEventListener(
+        "change",
+        updatePreview
+        );
+
+        updatePreview();
+
+    </script>
+
+</body>
+</html>
