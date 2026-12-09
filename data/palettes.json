@@ -1,0 +1,68 @@
+{
+  "themes": {
+    "cozy": {
+      "name": "Cozy",
+      "palette": {
+        "primary": "#7C3F27",
+        "secondary": "#D49B63",
+        "bg": "#FAF2E6",
+        "accent": "#C2653E",
+        "text": "#2D1D14"
+      },
+      "typography": {
+        "display": "'Fraunces', Georgia, serif",
+        "body": "'Plus Jakarta Sans', sans-serif"
+      },
+      "radii": "12px",
+      "gap": "16px"
+    },
+    "calm": {
+      "name": "Calm",
+      "palette": {
+        "primary": "#266480",
+        "secondary": "#85BFD1",
+        "bg": "#EDF5F7",
+        "accent": "#E89B4C",
+        "text": "#182630"
+      },
+      "typography": {
+        "display": "'Newsreader', Georgia, serif",
+        "body": "'Inter', sans-serif"
+      },
+      "radii": "8px",
+      "gap": "20px"
+    },
+    "playful": {
+      "name": "Playful",
+      "palette": {
+        "primary": "#5E43D6",
+        "secondary": "#F56CA8",
+        "bg": "#FDF0F6",
+        "accent": "#1B9466",
+        "text": "#221A42"
+      },
+      "typography": {
+        "display": "'Fredoka', sans-serif",
+        "body": "'DM Sans', sans-serif"
+      },
+      "radii": "999px",
+      "gap": "16px"
+    },
+    "bold": {
+      "name": "Bold",
+      "palette": {
+        "primary": "#B8122B",
+        "secondary": "#F5AB00",
+        "bg": "#FDF3DE",
+        "accent": "#1E1E24",
+        "text": "#141417"
+      },
+      "typography": {
+        "display": "'Space Grotesk', sans-serif",
+        "body": "'Inter', sans-serif"
+      },
+      "radii": "2px",
+      "gap": "12px"
+    }
+  }
+}
