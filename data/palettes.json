@@ -10,11 +10,15 @@
         "text": "#2D1D14"
       },
       "typography": {
-        "display": "'Fraunces', Georgia, serif",
+        "display": "'Fraunces', serif",
         "body": "'Plus Jakarta Sans', sans-serif"
       },
       "radii": "12px",
-      "gap": "16px"
+      "spacing": {
+        "sm": "8px",
+        "md": "16px",
+        "lg": "28px"
+      }
     },
     "calm": {
       "name": "Calm",
@@ -26,11 +30,15 @@
         "text": "#182630"
       },
       "typography": {
-        "display": "'Newsreader', Georgia, serif",
+        "display": "'Newsreader', serif",
         "body": "'Inter', sans-serif"
       },
       "radii": "8px",
-      "gap": "20px"
+      "spacing": {
+        "sm": "12px",
+        "md": "20px",
+        "lg": "36px"
+      }
     },
     "playful": {
       "name": "Playful",
@@ -45,8 +53,12 @@
         "display": "'Fredoka', sans-serif",
         "body": "'DM Sans', sans-serif"
       },
-      "radii": "999px",
-      "gap": "16px"
+      "radii": "9999px",
+      "spacing": {
+        "sm": "8px",
+        "md": "18px",
+        "lg": "30px"
+      }
     },
     "bold": {
       "name": "Bold",
@@ -62,7 +74,12 @@
         "body": "'Inter', sans-serif"
       },
       "radii": "2px",
-      "gap": "12px"
+      "spacing": {
+        "sm": "6px",
+        "md": "12px",
+        "lg": "24px"
+      }
     }
   }
 }
+
