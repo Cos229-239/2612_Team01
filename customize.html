@@ -1,55 +1,214 @@
 ﻿<!DOCTYPE html>
-
 <html>
 <head>
     <title>Customize Theme</title>
 
-    <style>
+    <style> 
+
         body {
+            margin: 0;
             font-family: Arial, sans-serif;
+        }
+
+        
+
+        nav {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-bottom: 1px solid #ccc;
+        }
+
+            nav a {
+                margin-right: 20px;
+                text-decoration: none;
+                color: black;
+            }
+
+                nav a.active {
+                    font-weight: bold;
+                }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .page {
             padding: 20px;
         }
 
+        
+
+        .container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .controls {
+            width: 320px;
+        }
+
+            .controls select,
+            .controls button {
+                width: 100%;
+                padding: 8px;
+                margin-top: 5px;
+                margin-bottom: 15px;
+            }
+
         .preview {
-            border: 2px solid black;
+            flex: 1;
+            min-height: 350px;
+            border: 2px solid #000;
             padding: 20px;
-            margin-top: 20px;
+        }
+
+        .preview-card {
+            padding: 20px;
+            background-color: var(--bg);
+            color: var(--text);
+            border-left: 6px solid var(--primary);
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Customize Page</h1>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="create.html">Create</a>
+        <a href="customize.html" class="active">Customize</a>
+        <a href="saved.html">Saved</a>
+        <a href="export.html">Export</a>
+    </nav>
 
-    <label>Font Style:</label>
-    <select id="fontSelect">
-        <option value="classic">Classic</option>
-        <option value="modern">Modern</option>
-        <option value="friendly">Friendly</option>
-    </select>
+    <div class="page">
 
-    <br><br>
+        <h1>Customize Theme</h1>
 
-    <label>Spacing:</label>
-    <select id="spacingSelect">
-        <option value="compact">Compact</option>
-        <option value="comfy">Comfy</option>
-        <option value="airy">Airy</option>
-    </select>
+        <div class="container">
 
-    <div class="preview" id="preview">
+            
 
-        <h2>Live Preview</h2>
+            <div class="controls">
 
-        <p>
-            This preview updates when you select new
-            font and spacing options.
-        </p>
+                <label>Mood Palette</label>
+                <select id="moodSelect">
+                    <option value="calm">Calm</option>
+                    <option value="focus">Focus</option>
+                    <option value="joyful">Joyful</option>
+                </select>
+
+                <label>Font Style</label>
+                <select id="fontSelect">
+                    <option value="classic">Classic</option>
+                    <option value="modern">Modern</option>
+                    <option value="friendly">Friendly</option>
+                </select>
+
+              
+
+                <label>Spacing</label>
+                <select id="spacingSelect">
+                    <option value="sm">Small</option>
+                    <option value="md">Medium</option>
+                    <option value="lg">Large</option>
+                </select>
+
+                <label>Contrast</label>
+                <select id="contrastSelect">
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                </select>
+
+               
+
+                <button id="saveBtn">
+                    Save Palette
+                </button>
+
+               
+
+                <button id="exportBtn">
+                    Next: Export
+                </button>
+
+            </div>
+
+            
+
+            <div class="preview" id="preview">
+
+                <div class="preview-card">
+
+                    <h2>Live Preview</h2>
+
+                    <p>
+                        This preview updates using
+                        palette colors, fonts, spacing,
+                        and contrast settings.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
     <script>
+
+        /*
+        Requirement #2
+        Simulates palettes.json structure
+        */
+
+        const palettes = {
+
+        calm: {
+        primary: "#6C8AE4",
+        secondary: "#BFD7FF",
+        bg: "#F7FAFF",
+        accent: "#8EC5FC",
+        text: "#222222",
+        spacing: {
+        sm: "8px",
+        md: "16px",
+        lg: "24px"
+        }
+        },
+
+        focus: {
+        primary: "#2C3E50",
+        secondary: "#95A5A6",
+        bg: "#ECF0F1",
+        accent: "#3498DB",
+        text: "#222222",
+        spacing: {
+        sm: "8px",
+        md: "16px",
+        lg: "24px"
+        }
+        },
+
+        joyful: {
+        primary: "#FF9800",
+        secondary: "#FFD180",
+        bg: "#FFF8E1",
+        accent: "#FF5722",
+        text: "#222222",
+        spacing: {
+        sm: "8px",
+        md: "16px",
+        lg: "24px"
+        }
+        }
+        };
+
+        const moodSelect =
+        document.getElementById("moodSelect");
 
         const fontSelect =
         document.getElementById("fontSelect");
@@ -57,10 +216,41 @@
         const spacingSelect =
         document.getElementById("spacingSelect");
 
+        const contrastSelect =
+        document.getElementById("contrastSelect");
+
         const preview =
         document.getElementById("preview");
 
         function updatePreview() {
+
+        const mood =
+        palettes[moodSelect.value];
+
+        preview.style.setProperty(
+        "--primary",
+        mood.primary
+        );
+
+        preview.style.setProperty(
+        "--secondary",
+        mood.secondary
+        );
+
+        preview.style.setProperty(
+        "--bg",
+        mood.bg
+        );
+
+        preview.style.setProperty(
+        "--accent",
+        mood.accent
+        );
+
+        preview.style.setProperty(
+        "--text",
+        mood.text
+        );
 
         if (fontSelect.value === "classic") {
         preview.style.fontFamily =
@@ -77,18 +267,27 @@
         "Comic Sans MS";
         }
 
-        if (spacingSelect.value === "compact") {
-        preview.style.lineHeight = "1.1";
+        preview.style.lineHeight =
+        mood.spacing[
+        spacingSelect.value
+        ];
+
+        if (
+        contrastSelect.value === "high"
+        ) {
+        preview.style.filter =
+        "contrast(1.5)";
+        }
+        else {
+        preview.style.filter =
+        "contrast(1)";
+        }
         }
 
-        if (spacingSelect.value === "comfy") {
-        preview.style.lineHeight = "1.8";
-        }
-
-        if (spacingSelect.value === "airy") {
-        preview.style.lineHeight = "2.5";
-        }
-        }
+        moodSelect.addEventListener(
+        "change",
+        updatePreview
+        );
 
         fontSelect.addEventListener(
         "change",
@@ -98,6 +297,51 @@
         spacingSelect.addEventListener(
         "change",
         updatePreview
+        );
+
+        contrastSelect.addEventListener(
+        "change",
+        updatePreview
+        );
+
+        /* Requirement #5 */
+
+        document
+        .getElementById("saveBtn")
+        .addEventListener(
+        "click",
+        function() {
+        alert(
+        "Palette saved!"
+        );
+        }
+        );
+
+        /* Requirement #6 */
+
+        document
+        .getElementById("exportBtn")
+        .addEventListener(
+        "click",
+        function() {
+
+        const mood =
+        palettes[
+        moodSelect.value
+        ];
+
+        const cssOutput =
+        `:root {
+        --color-primary: ${mood.primary};
+        --color-secondary: ${mood.secondary};
+        --color-bg: ${mood.bg};
+        --color-accent: ${mood.accent};
+        --color-text: ${mood.text};
+        --spacing: ${spacingSelect.value};
+        }`;
+
+        alert(cssOutput);
+        }
         );
 
         updatePreview();
