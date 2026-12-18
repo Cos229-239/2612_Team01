@@ -1,16 +1,18 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Customize Theme</title>
 
-    <style> 
+    <style>
 
         body {
             margin: 0;
             font-family: Arial, sans-serif;
         }
-
-        
 
         nav {
             background-color: #f4f4f4;
@@ -35,8 +37,6 @@
         .page {
             padding: 20px;
         }
-
-        
 
         .container {
             display: flex;
@@ -69,12 +69,27 @@
             color: var(--text);
             border-left: 6px solid var(--primary);
         }
+
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .controls {
+                width: 100%;
+            }
+
+            .preview {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
     </style>
+
 </head>
 
 <body>
 
-    
     <nav>
         <a href="index.html">Home</a>
         <a href="create.html">Create</a>
@@ -89,54 +104,48 @@
 
         <div class="container">
 
-            
-
             <div class="controls">
 
-                <label>Mood Palette</label>
+                <label for="moodSelect">Mood Palette</label>
+
                 <select id="moodSelect">
                     <option value="calm">Calm</option>
                     <option value="focus">Focus</option>
                     <option value="joyful">Joyful</option>
                 </select>
 
-                <label>Font Style</label>
+                <label for="fontSelect">Font Style</label>
+
                 <select id="fontSelect">
                     <option value="classic">Classic</option>
                     <option value="modern">Modern</option>
                     <option value="friendly">Friendly</option>
                 </select>
 
-              
+                <label for="spacingSelect">Spacing</label>
 
-                <label>Spacing</label>
                 <select id="spacingSelect">
                     <option value="sm">Small</option>
                     <option value="md">Medium</option>
                     <option value="lg">Large</option>
                 </select>
 
-                <label>Contrast</label>
+                <label for="contrastSelect">Contrast</label>
+
                 <select id="contrastSelect">
                     <option value="normal">Normal</option>
                     <option value="high">High</option>
                 </select>
 
-               
-
-                <button id="saveBtn">
+                <button id="saveBtn" type="button">
                     Save Palette
                 </button>
 
-               
-
-                <button id="exportBtn">
+                <button id="exportBtn" type="button">
                     Next: Export
                 </button>
 
             </div>
-
-            
 
             <div class="preview" id="preview">
 
@@ -158,6 +167,7 @@
 
     </div>
 
+
     <script>
 
         /*
@@ -173,6 +183,7 @@
         bg: "#F7FAFF",
         accent: "#8EC5FC",
         text: "#222222",
+
         spacing: {
         sm: "8px",
         md: "16px",
@@ -186,6 +197,7 @@
         bg: "#ECF0F1",
         accent: "#3498DB",
         text: "#222222",
+
         spacing: {
         sm: "8px",
         md: "16px",
@@ -199,13 +211,18 @@
         bg: "#FFF8E1",
         accent: "#FF5722",
         text: "#222222",
+
         spacing: {
         sm: "8px",
         md: "16px",
         lg: "24px"
         }
         }
+
         };
+
+
+        // Get customization controls
 
         const moodSelect =
         document.getElementById("moodSelect");
@@ -222,10 +239,14 @@
         const preview =
         document.getElementById("preview");
 
+
+        /*
+        LIVE PREVIEW FEATURE
+        */
+
         function updatePreview() {
 
-        const mood =
-        palettes[moodSelect.value];
+        const mood = palettes[moodSelect.value];
 
         preview.style.setProperty(
         "--primary",
@@ -252,83 +273,259 @@
         mood.text
         );
 
+
+        // Font customization
+
         if (fontSelect.value === "classic") {
-        preview.style.fontFamily =
-        "Times New Roman";
+        preview.style.fontFamily = "Times New Roman";
         }
 
         if (fontSelect.value === "modern") {
-        preview.style.fontFamily =
-        "Arial";
+        preview.style.fontFamily = "Arial";
         }
 
         if (fontSelect.value === "friendly") {
-        preview.style.fontFamily =
-        "Comic Sans MS";
+        preview.style.fontFamily = "Comic Sans MS";
         }
 
-        preview.style.lineHeight =
-        mood.spacing[
-        spacingSelect.value
-        ];
 
-        if (
-        contrastSelect.value === "high"
-        ) {
-        preview.style.filter =
-        "contrast(1.5)";
+        // Spacing customization
+
+        preview.querySelector(".preview-card").style.padding =
+        mood.spacing[spacingSelect.value];
+
+
+        // Contrast customization
+
+        if (contrastSelect.value === "high") {
+        preview.style.filter = "contrast(1.5)";
         }
         else {
-        preview.style.filter =
-        "contrast(1)";
+        preview.style.filter = "contrast(1)";
         }
+
         }
+
+
+        /*
+        SESSION SAVE FEATURE
+        Automatically saves customization progress
+        */
+
+        function saveSession() {
+
+        const session = {
+        mood: moodSelect.value,
+        font: fontSelect.value,
+        spacing: spacingSelect.value,
+        contrast: contrastSelect.value
+        };
+
+        try {
+
+        localStorage.setItem(
+        "styleTideSession",
+        JSON.stringify(session)
+        );
+
+        }
+        catch (error) {
+
+        console.error(
+        "Unable to save session:",
+        error
+        );
+
+        }
+
+        }
+
+
+        /*
+        LOAD SAVED SESSION
+        Restores previous customization settings
+        */
+
+        function loadSession() {
+
+        const savedSession =
+        localStorage.getItem("styleTideSession");
+
+        if (savedSession) {
+
+        try {
+
+        const session = JSON.parse(savedSession);
+
+        if (session && typeof session === "object") {
+
+        if (palettes[session.mood]) {
+        moodSelect.value = session.mood;
+        }
+
+        if (
+        session.font === "classic" ||
+        session.font === "modern" ||
+        session.font === "friendly"
+        ) {
+        fontSelect.value = session.font;
+        }
+
+        if (
+        session.spacing === "sm" ||
+        session.spacing === "md" ||
+        session.spacing === "lg"
+        ) {
+        spacingSelect.value = session.spacing;
+        }
+
+        if (
+        session.contrast === "normal" ||
+        session.contrast === "high"
+        ) {
+        contrastSelect.value = session.contrast;
+        }
+
+        }
+
+        }
+        catch (error) {
+
+        console.error(
+        "Unable to load session:",
+        error
+        );
+
+        }
+
+        }
+
+        updatePreview();
+
+        }
+
+
+        /*
+        AUTOMATIC SESSION SAVE
+        Updates preview and saves changes
+        */
+
+        function handleChange() {
+
+        updatePreview();
+
+        saveSession();
+
+        }
+
 
         moodSelect.addEventListener(
         "change",
-        updatePreview
+        handleChange
         );
 
         fontSelect.addEventListener(
         "change",
-        updatePreview
+        handleChange
         );
 
         spacingSelect.addEventListener(
         "change",
-        updatePreview
+        handleChange
         );
 
         contrastSelect.addEventListener(
         "change",
-        updatePreview
+        handleChange
         );
 
-        /* Requirement #5 */
 
-        document
-        .getElementById("saveBtn")
-        .addEventListener(
-        "click",
-        function() {
-        alert(
-        "Palette saved!"
+        /*
+        REQUIREMENT #5
+        SAVE PALETTE FEATURE
+        Stores completed palettes
+        */
+
+        document.getElementById("saveBtn")
+        .addEventListener("click", function() {
+
+        const selectedMood =
+        palettes[moodSelect.value];
+
+        const savedPalette = {
+
+        id: Date.now(),
+
+        name: moodSelect.options[
+        moodSelect.selectedIndex
+        ].text + " Palette",
+
+        mood: moodSelect.value,
+
+        font: fontSelect.value,
+
+        spacing: spacingSelect.value,
+
+        contrast: contrastSelect.value,
+
+        primary: selectedMood.primary,
+
+        secondary: selectedMood.secondary,
+
+        bg: selectedMood.bg,
+
+        accent: selectedMood.accent,
+
+        text: selectedMood.text
+
+        };
+
+        try {
+
+        const savedPalettes = JSON.parse(
+        localStorage.getItem("styleTidePalettes") || "[]"
         );
+
+        if (!Array.isArray(savedPalettes)) {
+        throw new Error("Invalid saved palettes data");
         }
+
+        savedPalettes.push(savedPalette);
+
+        localStorage.setItem(
+        "styleTidePalettes",
+        JSON.stringify(savedPalettes)
         );
 
-        /* Requirement #6 */
+        saveSession();
 
-        document
-        .getElementById("exportBtn")
-        .addEventListener(
-        "click",
-        function() {
+        alert("Palette saved successfully!");
+
+        }
+        catch (error) {
+
+        console.error(
+        "Unable to save palette:",
+        error
+        );
+
+        alert("Unable to save palette. Please try again.");
+
+        }
+
+        });
+
+
+        /*
+        REQUIREMENT #6
+        EXPORT FEATURE
+        */
+
+        document.getElementById("exportBtn")
+        .addEventListener("click", function() {
 
         const mood =
-        palettes[
-        moodSelect.value
-        ];
+        palettes[moodSelect.value];
 
         const cssOutput =
         `:root {
@@ -337,16 +534,22 @@
         --color-bg: ${mood.bg};
         --color-accent: ${mood.accent};
         --color-text: ${mood.text};
-        --spacing: ${spacingSelect.value};
+        --spacing: ${mood.spacing[spacingSelect.value]};
         }`;
 
         alert(cssOutput);
-        }
-        );
 
-        updatePreview();
+        });
+
+
+        /*
+        RESTORE SESSION WHEN PAGE LOADS
+        */
+
+        loadSession();
 
     </script>
 
 </body>
+
 </html>
