@@ -2,6 +2,15 @@
   "themes": {
     "cozy": {
       "name": "Cozy",
+      "keywords": [
+        "cozy",
+        "warm",
+        "coffee",
+        "cabin",
+        "autumn",
+        "home",
+        "comfort"
+      ],
       "palette": {
         "primary": "#7C3F27",
         "secondary": "#D49B63",
@@ -14,10 +23,23 @@
         "body": "'Plus Jakarta Sans', sans-serif"
       },
       "radii": "12px",
-      "gap": "16px"
+      "spacing": {
+        "sm": "8px",
+        "md": "16px",
+        "lg": "28px"
+      }
     },
     "calm": {
       "name": "Calm",
+      "keywords": [
+        "calm",
+        "peaceful",
+        "quiet",
+        "spa",
+        "relax",
+        "soft",
+        "gentle"
+      ],
       "palette": {
         "primary": "#266480",
         "secondary": "#85BFD1",
@@ -30,10 +52,23 @@
         "body": "'Inter', sans-serif"
       },
       "radii": "8px",
-      "gap": "20px"
+      "spacing": {
+        "sm": "12px",
+        "md": "20px",
+        "lg": "36px"
+      }
     },
     "playful": {
       "name": "Playful",
+      "keywords": [
+        "playful",
+        "fun",
+        "kids",
+        "bright",
+        "party",
+        "cheerful",
+        "toy"
+      ],
       "palette": {
         "primary": "#5E43D6",
         "secondary": "#F56CA8",
@@ -45,11 +80,24 @@
         "display": "'Fredoka', sans-serif",
         "body": "'DM Sans', sans-serif"
       },
-      "radii": "999px",
-      "gap": "16px"
+      "radii": "9999px",
+      "spacing": {
+        "sm": "8px",
+        "md": "18px",
+        "lg": "30px"
+      }
     },
     "bold": {
       "name": "Bold",
+      "keywords": [
+        "bold",
+        "strong",
+        "loud",
+        "energy",
+        "sports",
+        "power",
+        "striking"
+      ],
       "palette": {
         "primary": "#B8122B",
         "secondary": "#F5AB00",
@@ -62,7 +110,243 @@
         "body": "'Inter', sans-serif"
       },
       "radii": "2px",
-      "gap": "12px"
+      "spacing": {
+        "sm": "6px",
+        "md": "12px",
+        "lg": "24px"
+      }
+    },
+    "ocean": {
+      "name": "Ocean",
+      "keywords": [
+        "ocean",
+        "sea",
+        "beach",
+        "water",
+        "coastal",
+        "wave",
+        "blue"
+      ],
+      "palette": {
+        "primary": "#1F6F8B",
+        "secondary": "#8FD3D0",
+        "bg": "#EEF8F8",
+        "accent": "#E08A3C",
+        "text": "#12303A"
+      },
+      "typography": {
+        "display": "'Outfit', sans-serif",
+        "body": "'Inter', sans-serif"
+      },
+      "radii": "16px",
+      "spacing": {
+        "sm": "12px",
+        "md": "20px",
+        "lg": "34px"
+      }
+    },
+    "sunset": {
+      "name": "Sunset",
+      "keywords": [
+        "sunset",
+        "dusk",
+        "evening",
+        "warm glow",
+        "sunrise",
+        "romantic",
+        "orange"
+      ],
+      "palette": {
+        "primary": "#B83A4B",
+        "secondary": "#F4A261",
+        "bg": "#FFF3EA",
+        "accent": "#6B3FA0",
+        "text": "#3A1F2B"
+      },
+      "typography": {
+        "display": "'Playfair Display', serif",
+        "body": "'Lato', sans-serif"
+      },
+      "radii": "14px",
+      "spacing": {
+        "sm": "10px",
+        "md": "20px",
+        "lg": "32px"
+      }
+    },
+    "forest": {
+      "name": "Forest",
+      "keywords": [
+        "forest",
+        "nature",
+        "green",
+        "woods",
+        "earth",
+        "hiking",
+        "eco"
+      ],
+      "palette": {
+        "primary": "#2F5D3A",
+        "secondary": "#9DB58A",
+        "bg": "#F1F4EA",
+        "accent": "#B7791F",
+        "text": "#1C2A1F"
+      },
+      "typography": {
+        "display": "'Lora', serif",
+        "body": "'Source Sans 3', sans-serif"
+      },
+      "radii": "6px",
+      "spacing": {
+        "sm": "10px",
+        "md": "18px",
+        "lg": "30px"
+      }
+    },
+    "midnight": {
+      "name": "Midnight",
+      "keywords": [
+        "midnight",
+        "night",
+        "dark",
+        "moon",
+        "space",
+        "tech",
+        "galaxy"
+      ],
+      "palette": {
+        "primary": "#7C9CFF",
+        "secondary": "#3B4A8C",
+        "bg": "#0F1530",
+        "accent": "#FFC857",
+        "text": "#EAF0FF"
+      },
+      "typography": {
+        "display": "'Sora', sans-serif",
+        "body": "'Inter', sans-serif"
+      },
+      "radii": "10px",
+      "spacing": {
+        "sm": "10px",
+        "md": "18px",
+        "lg": "30px"
+      }
+    },
+    "pastel": {
+      "name": "Pastel",
+      "keywords": [
+        "pastel",
+        "dreamy",
+        "cute",
+        "soft pink",
+        "candy",
+        "kawaii",
+        "gentle"
+      ],
+      "palette": {
+        "primary": "#7A4FB0",
+        "secondary": "#F7B6D2",
+        "bg": "#FFF7FB",
+        "accent": "#5FBFA3",
+        "text": "#3B2A4D"
+      },
+      "typography": {
+        "display": "'Baloo 2', sans-serif",
+        "body": "'Nunito', sans-serif"
+      },
+      "radii": "9999px",
+      "spacing": {
+        "sm": "8px",
+        "md": "16px",
+        "lg": "28px"
+      }
+    },
+    "minimal": {
+      "name": "Minimal",
+      "keywords": [
+        "minimal",
+        "clean",
+        "simple",
+        "modern",
+        "black and white",
+        "plain",
+        "editorial"
+      ],
+      "palette": {
+        "primary": "#111111",
+        "secondary": "#6B6B6B",
+        "bg": "#FFFFFF",
+        "accent": "#E5484D",
+        "text": "#111111"
+      },
+      "typography": {
+        "display": "'Inter', sans-serif",
+        "body": "'Inter', sans-serif"
+      },
+      "radii": "0px",
+      "spacing": {
+        "sm": "8px",
+        "md": "16px",
+        "lg": "32px"
+      }
+    },
+    "retro": {
+      "name": "Retro",
+      "keywords": [
+        "retro",
+        "vintage",
+        "70s",
+        "80s",
+        "nostalgic",
+        "diner",
+        "throwback"
+      ],
+      "palette": {
+        "primary": "#B04A16",
+        "secondary": "#2A9D8F",
+        "bg": "#FBF1DC",
+        "accent": "#E9B824",
+        "text": "#2E2118"
+      },
+      "typography": {
+        "display": "'Righteous', sans-serif",
+        "body": "'DM Sans', sans-serif"
+      },
+      "radii": "4px",
+      "spacing": {
+        "sm": "8px",
+        "md": "16px",
+        "lg": "28px"
+      }
+    },
+    "elegant": {
+      "name": "Elegant",
+      "keywords": [
+        "elegant",
+        "luxury",
+        "classy",
+        "formal",
+        "wedding",
+        "gold",
+        "refined"
+      ],
+      "palette": {
+        "primary": "#5B2A5E",
+        "secondary": "#C9A24B",
+        "bg": "#FAF6EE",
+        "accent": "#9A7B2F",
+        "text": "#24172A"
+      },
+      "typography": {
+        "display": "'Cormorant Garamond', serif",
+        "body": "'Jost', sans-serif"
+      },
+      "radii": "2px",
+      "spacing": {
+        "sm": "12px",
+        "md": "22px",
+        "lg": "38px"
+      }
     }
   }
 }
