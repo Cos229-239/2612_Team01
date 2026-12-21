@@ -1,0 +1,172 @@
+/* Style Tide shared styles
+   Every page links this file: <link rel="stylesheet" href="style.css">
+   The mood colors live in the variables below. Gabriel's JS can change a mood by setting
+   these on :root, for example:
+   document.documentElement.style.setProperty('--primary', theme.palette.primary);
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Plus+Jakarta+Sans:wght@400;500&display=swap');
+
+:root {
+  /* Default mood: Cozy (matches data/palettes.json) */
+  --primary: #7C3F27;
+  --secondary: #D49B63;
+  --bg: #FAF2E6;
+  --accent: #C2653E;
+  --text: #2D1D14;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --radius: 12px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0 0 var(--space-md);
+}
+
+/* Navigation bar (same on every page) */
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.site-nav .logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--bg);
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+.nav-links a:hover {
+  border-bottom: 2px solid var(--bg);
+}
+
+.nav-links a.active {
+  font-weight: 500;
+  border-bottom: 2px solid var(--bg);
+}
+
+/* Page layout */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--primary);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-accent {
+  background: var(--accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+/* Cards */
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+/* Mood pills */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.pill {
+  padding: 6px var(--space-md);
+  background: #FFFFFF;
+  color: var(--text);
+  border: 1px solid var(--secondary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pill.selected {
+  background: var(--primary);
+  color: var(--bg);
+  border-color: var(--primary);
+}
+
+/* Palette swatches */
+.swatch-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.swatch {
+  flex: 1;
+  height: 64px;
+  border-radius: var(--radius);
+}
+
+/* Photo upload drop area */
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  text-align: center;
+}
