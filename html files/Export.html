@@ -42,7 +42,7 @@
          */
 
         body{
-            background-color: var(--bg);
+            background-color: var(--background);
             color: var(--text);
             font-family: var(--font-body);
             line-height: 1.6;
@@ -67,7 +67,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: var(--space-md);
-            background-color: color-mix(in srgb, var(--secondary) 30%, var(--bg));
+            background-color: color-mix(in srgb, var(--secondary) 30%, var(--background));
             border: 1.5px solid var(--secondary);
             border-radius: min(var(--radius), 16px);
             margin-bottom: var(--space-lg);
@@ -129,7 +129,7 @@
        .CSS-box {
            width: 100%;
            min-height: 320px;
-           background-color: color-mix(in srgb, var(--bg) 95%, var(--secondary) 5%);
+           background-color: color-mix(in srgb, var(--background) 95%, var(--secondary) 5%);
            color: var(--text);
            border: 1.5px solid var(--secondary);
            border-radius: min(var(--radius), 16px);
@@ -181,8 +181,8 @@
         <nav class="navbar">
             <a href="Home.html"> class="logo">Logo</a>
             <ul class="nav-links">
-                <li><a href="Home.html"></a></li>
-                <li><a href="CreatePage.html">Create Page</a></li>
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="CreatePage.html">Create</a></li>
                 <li><a href="customize.html">Customize</a></li>
                 <li><a href="Export.html">Export</a></li>
                 <li><a href="saved.html">Saved</a></li>
@@ -190,7 +190,7 @@
         </nav>
 
         <main>
-            <h1>Export you styles</h1>
+            <h1>Export your styles</h1>
 
             <div class="code-box" id="css-output"></div>
 
